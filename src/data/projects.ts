@@ -62,6 +62,12 @@ export const peyProjects: HackathonProject[] = [
 
 export const otherProjects: HackathonProject[] = [
   {
+    name: 'Vitrina',
+    summary: 'Plataforma de comercio electrónico en línea desplegada en producción.',
+    status: 'Demo en vivo',
+    demoUrl: 'https://vitrina.softsg.cloud/',
+  },
+  {
     name: 'GrafoERP',
     summary:
       'ERP sobre base de datos de grafos (Neo4j), presentado en Relate by Neo4j.',

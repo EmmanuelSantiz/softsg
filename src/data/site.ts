@@ -16,6 +16,9 @@ export const siteConfig = {
     github: 'https://github.com/EmmanuelSantiz',
     linkedin: 'https://www.linkedin.com/in/emmanuel-santiz-82bb178a/',
     instagram: 'https://www.instagram.com/emmanuel.santiz.07',
+    facebook: 'https://www.facebook.com/EmmanuelPajaro07',
+    whatsapp: 'https://wa.me/529671032677',
+    whatsappDisplay: '+52 967 103 2677',
   },
   nav: [
     { label: 'Asesorías', href: '#asesorias' },

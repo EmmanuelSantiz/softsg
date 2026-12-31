@@ -1,15 +1,18 @@
 ---
 import { siteConfig } from '../data/site';
+import { contactTopics } from '../data/extras';
 
+const defaultTopic = contactTopics[0];
 const mailtoHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
-  'Llamada de diagnóstico — Arquitectura de software'
-)}`;
+  `Llamada de diagnóstico — ${defaultTopic.label}`
+)}&body=${encodeURIComponent(defaultTopic.message)}`;
+const whatsappHref = `${siteConfig.social.whatsapp}?text=${encodeURIComponent(defaultTopic.message)}`;
 ---
 
 <section id="contacto" class="py-16 sm:py-24">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <div class="card p-8 sm:p-12">
-      <div class="max-w-2xl">
+      <div class="max-w-3xl">
         <p class="text-xs font-semibold uppercase tracking-wider text-[var(--accent-text)]">
           Contacto
         </p>
@@ -20,6 +23,34 @@ const mailtoHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
           Cuéntame qué sistema estás diseñando, migrando o rescatando. Si puedo ayudarte, te mando
           una propuesta escrita con alcance y entregables concretos.
         </p>
+
+        <fieldset class="mt-6">
+          <legend class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+            ¿En qué te puedo ayudar? (prellena tu mensaje)
+          </legend>
+          <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Motivo de contacto">
+            {
+              contactTopics.map((topic, index) => (
+                <button
+                  type="button"
+                  data-topic-btn
+                  data-topic-label={topic.label}
+                  data-topic-message={topic.message}
+                  aria-pressed={index === 0 ? 'true' : 'false'}
+                  class="topic-chip rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-1.5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] sm:text-sm"
+                >
+                  {topic.label}
+                </button>
+              ))
+            }
+          </div>
+          <p
+            id="topic-preview"
+            class="mt-3 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--text-muted)] sm:text-sm"
+          >
+            {defaultTopic.message}
+          </p>
+        </fieldset>
 
         <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           {
@@ -34,14 +65,26 @@ const mailtoHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
               </a>
             ) : (
               <a
-                href={mailtoHref}
+                id="whatsapp-cta"
+                href={whatsappHref}
+                data-base-url={siteConfig.social.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
                 class="btn-primary inline-flex items-center justify-center px-5 py-3 text-sm sm:text-base"
               >
-                Escribir a {siteConfig.email}
+                Enviar WhatsApp ({siteConfig.social.whatsappDisplay}) ↗
               </a>
             )
           }
 
+          <a
+            id="email-cta"
+            href={mailtoHref}
+            data-email={siteConfig.email}
+            class="btn-secondary inline-flex items-center justify-center px-5 py-3 text-sm sm:text-base"
+          >
+            {siteConfig.email}
+          </a>
           <a
             href={siteConfig.social.linkedin}
             target="_blank"
@@ -59,6 +102,14 @@ const mailtoHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
             Instagram ↗
           </a>
           <a
+            href={siteConfig.social.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary inline-flex items-center justify-center px-5 py-3 text-sm sm:text-base"
+          >
+            Facebook ↗
+          </a>
+          <a
             href={siteConfig.social.github}
             target="_blank"
             rel="noopener noreferrer"
@@ -71,3 +122,47 @@ const mailtoHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
     </div>
   </div>
 </section>
+
+<style>
+  .topic-chip[aria-pressed='true'] {
+    background-color: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-text);
+    font-weight: 600;
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const buttons = document.querySelectorAll('[data-topic-btn]');
+    const preview = document.getElementById('topic-preview');
+    const waLink = document.getElementById('whatsapp-cta');
+    const emailLink = document.getElementById('email-cta');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const label = btn.getAttribute('data-topic-label') || '';
+        const message = btn.getAttribute('data-topic-message') || '';
+
+        buttons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+
+        if (preview) preview.textContent = message;
+
+        if (waLink) {
+          const base = waLink.getAttribute('data-base-url') || '';
+          waLink.setAttribute('href', `${base}?text=${encodeURIComponent(message)}`);
+        }
+
+        if (emailLink) {
+          const email = emailLink.getAttribute('data-email') || '';
+          const subject = `Llamada de diagnóstico — ${label}`;
+          emailLink.setAttribute(
+            'href',
+            `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`
+          );
+        }
+      });
+    });
+  })();
+</script>
