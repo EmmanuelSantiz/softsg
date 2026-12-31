@@ -1,0 +1,42 @@
+---
+import { siteConfig } from '../data/site';
+---
+
+<section id="sobre-mi" class="border-b border-[var(--border)] bg-[var(--surface-subtle)]/50 py-16 sm:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid grid-cols-1 items-start gap-8 md:grid-cols-12">
+      <div class="md:col-span-3">
+        <div
+          class="flex h-28 w-28 items-center justify-center rounded-2xl bg-[#0f172a] font-mono text-4xl font-bold tracking-tight text-[#f8fafc] ring-2 ring-[#10b981]/50 sm:h-32 sm:w-32"
+          aria-hidden="true"
+        >
+          ES
+        </div>
+      </div>
+
+      <div class="md:col-span-9">
+        <p class="text-xs font-semibold uppercase tracking-wider text-[var(--accent-text)]">
+          Sobre mí
+        </p>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl">
+          {siteConfig.brand}
+        </h2>
+        <p class="mt-1 text-sm font-medium text-[var(--text-muted)]">
+          {siteConfig.location}
+        </p>
+
+        <div class="mt-5 space-y-4 text-base leading-relaxed text-[var(--text-muted)]">
+          <p>
+            Soy {siteConfig.education}. Llevo más de 14 años construyendo software que corre en
+            producción para negocios y equipos técnicos.
+          </p>
+          <p>
+            Mi trabajo reciente abarca sistemas de cadena de suministro (Go, GCP y SQL legado),
+            productos de cobro con CoDi, integraciones de IA con MCP bajo principios de seguridad y
+            auditoría, y un ERP modelado sobre grafos con Neo4j.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

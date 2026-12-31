@@ -1,0 +1,12 @@
+node_modules
+dist
+.astro
+.git
+.gitignore
+.env
+.env.*
+.DS_Store
+*.log
+brief-pagina-presentacion-softsg.md
+docker-compose.yml
+README.md

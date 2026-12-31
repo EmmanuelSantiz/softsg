@@ -1,0 +1,41 @@
+---
+import { siteConfig } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-[var(--border)] py-8">
+  <div
+    class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 text-sm text-[var(--text-muted)] sm:flex-row sm:items-center sm:px-6"
+  >
+    <p>
+      © {year} {siteConfig.brand} · <span class="font-medium text-[var(--text)]">{siteConfig.domain}</span>
+    </p>
+    <nav class="flex flex-wrap items-center gap-5" aria-label="Redes sociales">
+      <a
+        href={siteConfig.social.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-[var(--text)]"
+      >
+        GitHub
+      </a>
+      <a
+        href={siteConfig.social.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-[var(--text)]"
+      >
+        LinkedIn
+      </a>
+      <a
+        href={siteConfig.social.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-[var(--text)]"
+      >
+        Instagram
+      </a>
+    </nav>
+  </div>
+</footer>

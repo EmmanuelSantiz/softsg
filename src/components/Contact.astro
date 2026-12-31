@@ -1,0 +1,73 @@
+---
+import { siteConfig } from '../data/site';
+
+const mailtoHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
+  'Llamada de diagnóstico — Arquitectura de software'
+)}`;
+---
+
+<section id="contacto" class="py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="card p-8 sm:p-12">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-wider text-[var(--accent-text)]">
+          Contacto
+        </p>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl">
+          Agenda una llamada de diagnóstico de 15 minutos.
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-[var(--text-muted)]">
+          Cuéntame qué sistema estás diseñando, migrando o rescatando. Si puedo ayudarte, te mando
+          una propuesta escrita con alcance y entregables concretos.
+        </p>
+
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          {
+            siteConfig.bookingUrl ? (
+              <a
+                href={siteConfig.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary inline-flex items-center justify-center px-5 py-3 text-sm sm:text-base"
+              >
+                Agendar llamada de diagnóstico ↗
+              </a>
+            ) : (
+              <a
+                href={mailtoHref}
+                class="btn-primary inline-flex items-center justify-center px-5 py-3 text-sm sm:text-base"
+              >
+                Escribir a {siteConfig.email}
+              </a>
+            )
+          }
+
+          <a
+            href={siteConfig.social.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary inline-flex items-center justify-center px-5 py-3 text-sm sm:text-base"
+          >
+            LinkedIn ↗
+          </a>
+          <a
+            href={siteConfig.social.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary inline-flex items-center justify-center px-5 py-3 text-sm sm:text-base"
+          >
+            Instagram ↗
+          </a>
+          <a
+            href={siteConfig.social.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary inline-flex items-center justify-center px-5 py-3 text-sm sm:text-base"
+          >
+            GitHub ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

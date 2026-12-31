@@ -1,0 +1,83 @@
+---
+import { apkDownloads } from '../data/downloads';
+---
+
+<section id="descargas" class="border-b border-[var(--border)] py-16 sm:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-wider text-[var(--accent-text)]">
+        Android
+      </p>
+      <h2 class="mt-2 text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl">
+        Descargas (APKs)
+      </h2>
+      <p class="mt-3 text-base text-[var(--text-muted)]">
+        Instaladores firmados con llave de release para algunos proyectos Android, con su suma
+        SHA-256 para que puedas verificar la integridad del archivo.
+      </p>
+    </div>
+
+    <div
+      class="mt-6 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-[var(--text)]"
+      role="note"
+    >
+      <strong class="font-semibold">Aviso de instalación directa:</strong> los APKs publicados aquí
+      se distribuyen fuera de Google Play Store. Al instalarlos, Android te pedirá habilitar la
+      opción «instalar apps desconocidas». Verifica siempre el código SHA-256 antes de instalar.
+    </div>
+
+    {
+      apkDownloads.length > 0 ? (
+        <div class="mt-8 overflow-x-auto card">
+          <table class="w-full min-w-[680px] border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-[var(--border)] bg-[var(--surface-subtle)]/60 text-xs uppercase tracking-wider text-[var(--text-muted)]">
+                <th class="px-4 py-3 font-semibold">Proyecto</th>
+                <th class="px-4 py-3 font-semibold">Versión</th>
+                <th class="px-4 py-3 font-semibold">Fecha</th>
+                <th class="px-4 py-3 font-semibold">Tamaño</th>
+                <th class="px-4 py-3 font-semibold">Android mín.</th>
+                <th class="px-4 py-3 font-semibold">SHA-256</th>
+                <th class="px-4 py-3 font-semibold">Archivo</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              {apkDownloads.map((item) => (
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-[var(--text)]">{item.project}</td>
+                  <td class="px-4 py-3 font-mono text-xs text-[var(--text)]">{item.version}</td>
+                  <td class="px-4 py-3 text-[var(--text-muted)]">{item.releaseDate}</td>
+                  <td class="px-4 py-3 text-[var(--text-muted)]">{item.size}</td>
+                  <td class="px-4 py-3 text-[var(--text-muted)]">{item.minAndroid}</td>
+                  <td class="px-4 py-3">
+                    <code class="block max-w-[180px] truncate rounded bg-[var(--surface-subtle)] px-1.5 py-0.5 font-mono text-xs" title={item.sha256}>
+                      {item.sha256}
+                    </code>
+                  </td>
+                  <td class="px-4 py-3">
+                    <a
+                      href={`/descargas/${item.fileName}`}
+                      download
+                      class="font-semibold text-[var(--accent-text)] hover:underline"
+                    >
+                      Descargar APK
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <div class="card mt-8 p-6 sm:p-8">
+          <p class="text-sm font-semibold text-[var(--text)]">Próximamente</p>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+            Aún no hay archivos APK publicados. En cuanto se liberen las versiones firmadas de
+            release, aparecerán en esta sección con su versión, fecha, tamaño, versión mínima de
+            Android y hash SHA-256.
+          </p>
+        </div>
+      )
+    }
+  </div>
+</section>
