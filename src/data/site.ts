@@ -7,8 +7,7 @@ export const siteConfig = {
   description:
     'Diseño y rescato sistemas que tienen que funcionar en producción. Asesorías de arquitectura de software, integraciones de pago CoDi, nube, DevOps e IA aplicada.',
   email: 'hola@softsg.cloud',
-  // Opcional: agrega aquí tu enlace de Calendly/Cal.com cuando esté listo.
-  bookingUrl: '',
+  bookingUrl: 'https://agenda.softsg.cloud',
   location: 'Monterrey, México · Asesorías remotas',
   education: 'Ingeniero en Sistemas Computacionales · Universidad de los Altos de Chiapas (2008–2013)',
   experienceYears: '14+',

@@ -8,6 +8,7 @@ Registro vivo de mejoras propuestas e implementadas para la página de presentac
 
 ## Implementadas
 
+- [x] **Agenda integrada (Cal.com autoalojado)** — Desplegado en Dokploy (`herramientas` → `calcom`) en `https://agenda.softsg.cloud` y conectado en `src/data/site.ts` (`bookingUrl`).
 - [x] **Preguntas frecuentes (FAQ)** — Bloque en la página principal (`#faq`) con 5 dudas concretas antes de agendar: qué ocurre en los 15 minutos, cómo se cotiza (sin tarifas públicas), trabajo con equipos internos, modalidad de entrega/seguimiento y manejo de confidencialidad.
 - [x] **Pre-selector de motivo para WhatsApp y correo** — Selector de 1 clic en `#contacto` (*Revisar sistema actual*, *Diseñar un MVP*, *Pagos / CoDi*, *IA / MCP*, *DevOps / Nube*) que prellena automáticamente el mensaje de WhatsApp y el asunto/cuerpo del correo.
 - [x] **Stack técnico agrupado por dominio** — Tira sobria (sin barras de porcentaje) en `#stack` con tecnologías reales agrupadas por área: Backend, Datos, Pagos, Nube / DevOps e IA aplicada.
@@ -17,7 +18,6 @@ Registro vivo de mejoras propuestas e implementadas para la página de presentac
 ## Pendientes (propuestas anteriores)
 
 ### Conversión
-- [ ] **Agenda integrada (Cal.com o Calendly)** — Conectar el botón principal en `src/data/site.ts` (`bookingUrl`) a un selector de horario real para la llamada de 15 minutos.
 - [ ] **Mini casos de estudio por proyecto** — Páginas dedicadas (`/proyectos/takin`, etc.) con: problema → diagrama simple → decisiones técnicas → qué haría distinto a mayor escala.
 - [ ] **Bloque «Para quién sí / para quién no»** — Filtrar consultas fuera de alcance y reforzar posicionamiento de arquitectura.
 

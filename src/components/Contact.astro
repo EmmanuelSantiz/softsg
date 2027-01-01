@@ -54,7 +54,7 @@ const whatsappHref = `${siteConfig.social.whatsapp}?text=${encodeURIComponent(de
 
         <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           {
-            siteConfig.bookingUrl ? (
+            siteConfig.bookingUrl && (
               <a
                 href={siteConfig.bookingUrl}
                 target="_blank"
@@ -63,19 +63,22 @@ const whatsappHref = `${siteConfig.social.whatsapp}?text=${encodeURIComponent(de
               >
                 Agendar llamada de diagnóstico ↗
               </a>
-            ) : (
-              <a
-                id="whatsapp-cta"
-                href={whatsappHref}
-                data-base-url={siteConfig.social.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-primary inline-flex items-center justify-center px-5 py-3 text-sm sm:text-base"
-              >
-                Enviar WhatsApp ({siteConfig.social.whatsappDisplay}) ↗
-              </a>
             )
           }
+
+          <a
+            id="whatsapp-cta"
+            href={whatsappHref}
+            data-base-url={siteConfig.social.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            class:list={[
+              'inline-flex items-center justify-center px-5 py-3 text-sm sm:text-base',
+              siteConfig.bookingUrl ? 'btn-secondary' : 'btn-primary',
+            ]}
+          >
+            Enviar WhatsApp ({siteConfig.social.whatsappDisplay}) ↗
+          </a>
 
           <a
             id="email-cta"
