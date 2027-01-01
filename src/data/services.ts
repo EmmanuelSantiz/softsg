@@ -50,6 +50,33 @@ export const services: Service[] = [
   },
 ];
 
+export interface EngagementFormat {
+  title: string;
+  description: string;
+  idealFor: string;
+}
+
+export const engagementFormats: EngagementFormat[] = [
+  {
+    title: 'Sesión única de revisión',
+    description:
+      'Diagnóstico focalizado sobre un problema concreto o una decisión de arquitectura que necesitas destrabar rápido.',
+    idealFor: 'Equipos con una duda puntual antes de construir o desplegar.',
+  },
+  {
+    title: 'Auditoría con documento',
+    description:
+      'Revisión de un sistema existente con hallazgos, riesgos, deuda técnica y un plan priorizado por impacto y costo.',
+    idealFor: 'Negocios que necesitan claridad escrita antes de refactorizar o escalar.',
+  },
+  {
+    title: 'Acompañamiento mensual a tu equipo',
+    description:
+      'Sesiones periódicas de diseño, revisión de decisiones técnicas y seguimiento para que lo acordado se implemente bien.',
+    idealFor: 'CTOs y líderes técnicos que ejecutan cambios importantes en producción.',
+  },
+];
+
 export interface ProcessStep {
   number: string;
   title: string;

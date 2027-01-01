@@ -1,0 +1,156 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import MobileStickyCta from '../../components/MobileStickyCta.astro';
+import { siteConfig } from '../../data/site';
+
+const demoUrl = 'https://vitrina.softsg.cloud/';
+---
+
+<Layout
+  title="Vitrina — Ecommerce multitienda | Emmanuel Santiz"
+  description="Ficha técnica de Vitrina: plataforma ecommerce multitienda con catálogo, inventario, cupones, cuentas de clientes y pagos con tarjeta vía Stripe."
+>
+  <Header />
+  <main id="contenido" class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+    <a
+      href="/#proyectos"
+      class="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent-text)] hover:underline"
+    >
+      ← Volver a proyectos
+    </a>
+
+    <header class="mt-6 border-b border-[var(--border)] pb-8">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-text)]">
+          Demo en vivo
+        </span>
+        <span class="rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-0.5 text-xs font-medium text-[var(--text-muted)]">
+          Ecommerce multitienda
+        </span>
+      </div>
+
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
+        Vitrina — Abre tu tienda online
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
+        Plataforma ecommerce multitienda para que marcas y comercios lancen su tienda en minutos sin
+        código ni instalaciones: cada tienda opera con su marca, su catálogo, sus clientes, sus
+        pedidos y su propia URL (<code>/tienda/&lt;slug&gt;</code>).
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          href={demoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary inline-flex items-center gap-1.5 px-4 py-2.5 text-sm"
+        >
+          Abrir Vitrina en vivo ↗
+        </a>
+        <a
+          href={siteConfig.bookingUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary inline-flex items-center gap-1.5 px-4 py-2.5 text-sm"
+        >
+          Hablar sobre un proyecto similar ↗
+        </a>
+      </div>
+    </header>
+
+    <div class="mt-10 space-y-10 text-base leading-relaxed text-[var(--text-muted)]">
+      <section>
+        <h2 class="text-xl font-bold tracking-tight text-[var(--text)] sm:text-2xl">
+          Para quién es
+        </h2>
+        <p class="mt-3">
+          Emprendedores y negocios pequeños que necesitan vender en línea con inventario real,
+          cupones y cobro con tarjeta sin depender de configuraciones complejas ni plugins de
+          mantenimiento pesado.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold tracking-tight text-[var(--text)] sm:text-2xl">
+          Capacidades principales
+        </h2>
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="card p-5">
+            <h3 class="text-base font-bold text-[var(--text)]">Catálogo e inventario</h3>
+            <p class="mt-2 text-sm">
+              Categorías, precios y control de stock que se descuenta automáticamente con cada venta
+              confirmada como pagada.
+            </p>
+          </div>
+          <div class="card p-5">
+            <h3 class="text-base font-bold text-[var(--text)]">Pagos con Stripe</h3>
+            <p class="mt-2 text-sm">
+              Checkout seguro con tarjeta; el pedido se confirma únicamente al completarse el cobro.
+            </p>
+          </div>
+          <div class="card p-5">
+            <h3 class="text-base font-bold text-[var(--text)]">Cupones de descuento</h3>
+            <p class="mt-2 text-sm">
+              Descuentos por porcentaje o monto fijo con reglas de compra mínima, límite de uso y
+              fecha de vigencia.
+            </p>
+          </div>
+          <div class="card p-5">
+            <h3 class="text-base font-bold text-[var(--text)]">Clientes propios</h3>
+            <p class="mt-2 text-sm">
+              Cada tienda gestiona sus compradores, quienes crean su cuenta y consultan su historial
+              de pedidos.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold tracking-tight text-[var(--text)] sm:text-2xl">
+          Base técnica desplegada
+        </h2>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          <li class="rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1 font-mono text-xs text-[var(--text)]">
+            Arquitectura multitienda
+          </li>
+          <li class="rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1 font-mono text-xs text-[var(--text)]">
+            Stripe Checkout
+          </li>
+          <li class="rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1 font-mono text-xs text-[var(--text)]">
+            MariaDB
+          </li>
+          <li class="rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1 font-mono text-xs text-[var(--text)]">
+            Docker
+          </li>
+        </ul>
+      </section>
+
+      <section class="card p-6 sm:p-8">
+        <h2 class="text-lg font-bold text-[var(--text)] sm:text-xl">
+          ¿Necesitas diseñar un producto SaaS o multitienda?
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+          Platicamos 15 minutos sobre aislamiento de datos, pagos y despliegue para evitar
+          sobrearquitectura desde el día uno.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a
+            href={siteConfig.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary inline-flex items-center px-4 py-2.5 text-sm"
+          >
+            Agendar llamada de diagnóstico ↗
+          </a>
+          <a href="/#proyectos" class="btn-secondary inline-flex items-center px-4 py-2.5 text-sm">
+            Ver otros proyectos
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <Footer />
+  <MobileStickyCta />
+</Layout>

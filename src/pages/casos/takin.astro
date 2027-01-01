@@ -1,0 +1,185 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import MobileStickyCta from '../../components/MobileStickyCta.astro';
+import { siteConfig } from '../../data/site';
+
+const demoUrl = 'https://takin.softsg.cloud/';
+const peyUrl = 'https://pey.build/evento/hackaton-mexico-2026/proyecto/01M83BFD5HZVSBV7WE4JGGMP2V';
+---
+
+<Layout
+  title="Caso de estudio: Tak'in — Emmanuel Santiz | softsg.cloud"
+  description="Cómo se diseñó Tak'in, una caja de cobro por QR con CoDi para tienditas y vendedores: problema, arquitectura y decisiones clave."
+>
+  <Header />
+  <main id="contenido" class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+    <a
+      href="/#proyectos"
+      class="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent-text)] hover:underline"
+    >
+      ← Volver a proyectos
+    </a>
+
+    <header class="mt-6 border-b border-[var(--border)] pb-8">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-text)]">
+          Caso de estudio
+        </span>
+        <span class="rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-0.5 text-xs font-medium text-[var(--text-muted)]">
+          Hackatón México 2026 (Pey)
+        </span>
+      </div>
+
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
+        Tak'in — Caja por QR con cobro CoDi
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
+        Una caja simple para tienditas, puestos de tianguis y vendedores ambulantes: captura el
+        monto de la venta, genera un cobro CoDi exacto en QR y confirma al instante sin terminal
+        física ni comisión por transacción.
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          href={demoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary inline-flex items-center gap-1.5 px-4 py-2.5 text-sm"
+        >
+          Abrir demo en vivo ↗
+        </a>
+        <a
+          href={peyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary inline-flex items-center gap-1.5 px-4 py-2.5 text-sm"
+        >
+          Ver ficha oficial en Pey ↗
+        </a>
+      </div>
+    </header>
+
+    <div class="mt-10 space-y-10 text-base leading-relaxed text-[var(--text-muted)]">
+      <section>
+        <h2 class="text-xl font-bold tracking-tight text-[var(--text)] sm:text-2xl">
+          1. El problema
+        </h2>
+        <p class="mt-3">
+          Un comercio pequeño que quiere cobrar digitalmente suele chocar con dos barreras:
+          comisiones por cada venta en terminal bancaria y la fricción de verificar transferencias a
+          mano (pedir captura de pantalla o abrir la app del banco frente a la fila de clientes).
+        </p>
+        <p class="mt-3">
+          El objetivo del MVP fue reducir el cobro a un flujo de segundos: capturar la venta, mostrar
+          un QR con el monto exacto y recibir una confirmación confiable en pantalla antes de
+          entregar la mercancía.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold tracking-tight text-[var(--text)] sm:text-2xl">
+          2. Flujo y arquitectura
+        </h2>
+        <div class="card mt-4 overflow-x-auto p-5">
+          <div class="flex min-w-[560px] items-center justify-between gap-3 text-center text-xs font-medium">
+            <div class="flex-1 rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] p-3">
+              <p class="font-bold text-[var(--text)]">Caja (Web/Móvil)</p>
+              <p class="mt-1 text-[var(--text-muted)]">Crea venta y muestra QR</p>
+            </div>
+            <span class="font-mono text-[var(--accent)]" aria-hidden="true">→</span>
+            <div class="flex-1 rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] p-3">
+              <p class="font-bold text-[var(--text)]">API de Tak'in</p>
+              <p class="mt-1 text-[var(--text-muted)]">Estado único de orden y monto exacto</p>
+            </div>
+            <span class="font-mono text-[var(--accent)]" aria-hidden="true">→</span>
+            <div class="flex-1 rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] p-3">
+              <p class="font-bold text-[var(--text)]">Riel CoDi</p>
+              <p class="mt-1 text-[var(--text-muted)]">Cliente paga desde su app bancaria</p>
+            </div>
+            <span class="font-mono text-[var(--accent)]" aria-hidden="true">→</span>
+            <div class="flex-1 rounded-lg border border-[var(--accent)] bg-[var(--accent-soft)] p-3">
+              <p class="font-bold text-[var(--accent-text)]">Confirmación</p>
+              <p class="mt-1 text-[var(--text-muted)]">Actualiza venta sin revisar capturas</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold tracking-tight text-[var(--text)] sm:text-2xl">
+          3. Decisiones clave
+        </h2>
+        <ul class="mt-4 space-y-3">
+          <li class="card p-4">
+            <p class="font-semibold text-[var(--text)]">Separación entre frontend y API</p>
+            <p class="mt-1 text-sm">
+              La interfaz web estática se sirve rápido en redes móviles y consume una API dedicada
+              que concentra la creación de órdenes y la verificación del estado de pago.
+            </p>
+          </li>
+          <li class="card p-4">
+            <p class="font-semibold text-[var(--text)]">Monto exacto vinculado a la venta</p>
+            <p class="mt-1 text-sm">
+              Evita errores de captura del cliente al pagar y permite conciliar cada cobro contra
+              una venta específica dentro de la caja.
+            </p>
+          </li>
+          <li class="card p-4">
+            <p class="font-semibold text-[var(--text)]">Flujo mínimo sin terminal ni registro del comprador</p>
+            <p class="mt-1 text-sm">
+              El comprador paga desde la app bancaria que ya usa; el vendedor no necesita hardware
+              adicional ni cuentas en pasarelas con comisión por transacción.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold tracking-tight text-[var(--text)] sm:text-2xl">
+          4. Qué agregaría para escalar a producción masiva
+        </h2>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm sm:text-base">
+          <li>
+            <strong>Webhooks idempotentes y reintentos con cola</strong> para garantizar que una
+            notificación duplicada nunca marque doble ingreso ni pierda confirmaciones ante picos.
+          </li>
+          <li>
+            <strong>Conciliación diaria automatizada</strong> entre los registros locales de caja y
+            el estado reportado por el proveedor de cobro.
+          </li>
+          <li>
+            <strong>Roles y cierres de turno</strong> cuando un mismo negocio opera con varios
+            cajeros o sucursales.
+          </li>
+        </ul>
+      </section>
+
+      <section class="card p-6 sm:p-8">
+        <h2 class="text-lg font-bold text-[var(--text)] sm:text-xl">
+          ¿Estás diseñando un flujo de cobro o conciliación?
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+          En una llamada de diagnóstico de 15 minutos revisamos tu caso, riesgos de conciliación y
+          qué arquitectura conviene antes de invertir en desarrollo.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a
+            href={siteConfig.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary inline-flex items-center px-4 py-2.5 text-sm"
+          >
+            Agendar llamada de diagnóstico ↗
+          </a>
+          <a href="/#proyectos" class="btn-secondary inline-flex items-center px-4 py-2.5 text-sm">
+            Ver otros proyectos
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <Footer />
+  <MobileStickyCta />
+</Layout>

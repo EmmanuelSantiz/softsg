@@ -1,0 +1,128 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { siteConfig } from '../data/site';
+import { services, engagementFormats, processSteps } from '../data/services';
+import { peyProjects } from '../data/projects';
+---
+
+<Layout
+  title="Resumen de asesorías (1 página) — Emmanuel Santiz | softsg.cloud"
+  description="Hoja ejecutiva imprimible sobre las asesorías de arquitectura de software de Emmanuel Santiz: qué incluye, formatos, proceso y contacto."
+>
+  <div class="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3 print:hidden">
+      <a href="/" class="text-sm font-medium text-[var(--accent-text)] hover:underline">
+        ← Volver a softsg.cloud
+      </a>
+      <button
+        id="print-btn"
+        type="button"
+        class="btn-primary inline-flex items-center gap-2 px-4 py-2 text-sm"
+      >
+        Imprimir / Guardar PDF
+      </button>
+    </div>
+
+    <article class="card p-6 sm:p-10 print:border-0 print:p-0 print:shadow-none">
+      <header class="flex flex-col gap-3 border-b border-[var(--border)] pb-5 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-text)]">
+            {siteConfig.domain} · Resumen ejecutivo
+          </p>
+          <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-[var(--text)] sm:text-3xl">
+            {siteConfig.brand} — {siteConfig.role}
+          </h1>
+          <p class="mt-1 text-sm text-[var(--text-muted)]">
+            {siteConfig.experienceYears} años construyendo software en producción · {siteConfig.location}
+          </p>
+        </div>
+        <div class="text-xs text-[var(--text-muted)] sm:text-right">
+          <p class="font-semibold text-[var(--text)]">{siteConfig.email}</p>
+          <p>{siteConfig.social.whatsappDisplay}</p>
+          <p>{siteConfig.bookingSchedule}</p>
+        </div>
+      </header>
+
+      <section class="mt-6">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-[var(--accent-text)]">
+          Áreas de asesoría
+        </h2>
+        <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {
+            services.map((s) => (
+              <div class="rounded-lg border border-[var(--border)] p-3">
+                <h3 class="text-sm font-bold text-[var(--text)]">{s.title}</h3>
+                <p class="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">{s.deliverable}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div>
+          <h2 class="text-sm font-bold uppercase tracking-wider text-[var(--accent-text)]">
+            Formatos (sin tarifas fijas)
+          </h2>
+          <ul class="mt-2.5 space-y-2 text-xs leading-relaxed text-[var(--text-muted)]">
+            {
+              engagementFormats.map((f) => (
+                <li>
+                  <strong class="text-[var(--text)]">{f.title}:</strong> {f.description}
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-2 text-[11px] italic text-[var(--text-muted)]">
+            El precio se define por caso en propuesta escrita tras la llamada de diagnóstico.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-sm font-bold uppercase tracking-wider text-[var(--accent-text)]">
+            Cómo trabajo
+          </h2>
+          <ol class="mt-2.5 space-y-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
+            {
+              processSteps.map((step) => (
+                <li>
+                  <strong class="font-mono text-[var(--accent)]">{step.number}</strong>{' '}
+                  <strong class="text-[var(--text)]">{step.title}:</strong> {step.description}
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </section>
+
+      <section class="mt-6 border-t border-[var(--border)] pt-5">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-[var(--accent-text)]">
+          Prueba de trabajo verificable
+        </h2>
+        <p class="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
+          <strong class="text-[var(--text)]">Hackatón México 2026 (Pey):</strong> 6 MVPs en vivo (
+          {peyProjects.map((p) => p.name).join(', ')}). Además: <strong>Vitrina</strong> (ecommerce
+          multitienda con Stripe en <code>vitrina.softsg.cloud</code>) y repositorios públicos en{' '}
+          <code>github.com/EmmanuelSantiz</code> (<code>laya-guard</code>, <code>grafo-erp</code>,{' '}
+          <code>supuestos-vivos</code>).
+        </p>
+      </section>
+
+      <footer class="mt-6 flex flex-col gap-2 border-t border-[var(--border)] pt-4 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between">
+        <p>
+          <strong class="text-[var(--text)]">Agenda (15 min, sin costo):</strong>{' '}
+          <a href={siteConfig.bookingUrl} class="underline">
+            {siteConfig.bookingUrl}
+          </a>
+        </p>
+        <p>{siteConfig.availability}</p>
+      </footer>
+    </article>
+  </div>
+
+  <script is:inline>
+    document.getElementById('print-btn')?.addEventListener('click', () => {
+      window.print();
+    });
+  </script>
+</Layout>

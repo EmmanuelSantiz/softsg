@@ -1,0 +1,28 @@
+---
+import { siteConfig } from '../data/site';
+
+const ctaHref = siteConfig.bookingUrl || '#contacto';
+const ctaExternal = Boolean(siteConfig.bookingUrl);
+---
+
+<div
+  class="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--bg)]/95 px-4 py-2.5 backdrop-blur-md md:hidden"
+  style="padding-bottom: max(0.625rem, env(safe-area-inset-bottom));"
+  role="region"
+  aria-label="Agendar llamada de diagnóstico"
+>
+  <div class="mx-auto flex max-w-lg items-center justify-between gap-3">
+    <div class="min-w-0">
+      <p class="truncate text-xs font-semibold text-[var(--text)]">Diagnóstico gratis · 15 min</p>
+      <p class="truncate text-[11px] text-[var(--text-muted)]">{siteConfig.bookingSchedule}</p>
+    </div>
+    <a
+      href={ctaHref}
+      target={ctaExternal ? '_blank' : undefined}
+      rel={ctaExternal ? 'noopener noreferrer' : undefined}
+      class="btn-primary shrink-0 px-4 py-2 text-xs font-semibold"
+    >
+      Agendar llamada
+    </a>
+  </div>
+</div>

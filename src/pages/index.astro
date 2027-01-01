@@ -12,6 +12,8 @@ import About from '../components/About.astro';
 import Faq from '../components/Faq.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
+import MobileStickyCta from '../components/MobileStickyCta.astro';
+import { apkDownloads } from '../data/downloads';
 ---
 
 <Layout>
@@ -23,10 +25,11 @@ import Footer from '../components/Footer.astro';
     <Projects />
     <Stack />
     <GitHubSection />
-    <Downloads />
+    {apkDownloads.length > 0 && <Downloads />}
     <About />
     <Faq />
     <Contact />
   </main>
   <Footer />
+  <MobileStickyCta />
 </Layout>

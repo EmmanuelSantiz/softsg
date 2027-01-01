@@ -24,6 +24,14 @@ const whatsappHref = `${siteConfig.social.whatsapp}?text=${encodeURIComponent(de
           una propuesta escrita con alcance y entregables concretos.
         </p>
 
+        <p
+          class="mt-4 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-[var(--border)] bg-[var(--accent-soft)] px-3.5 py-2 text-xs font-medium text-[var(--accent-text)] sm:text-sm"
+        >
+          <span>{siteConfig.availability}</span>
+          <span aria-hidden="true">·</span>
+          <span class="font-semibold">{siteConfig.bookingSchedule}</span>
+        </p>
+
         <fieldset class="mt-6">
           <legend class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
             ¿En qué te puedo ayudar? (prellena tu mensaje)
@@ -121,6 +129,13 @@ const whatsappHref = `${siteConfig.social.whatsapp}?text=${encodeURIComponent(de
             GitHub ↗
           </a>
         </div>
+
+        <p class="mt-5 text-xs text-[var(--text-muted)] sm:text-sm">
+          ¿Necesitas compartir mi perfil con tu equipo o socio?{' '}
+          <a href="/resumen" class="font-semibold text-[var(--accent-text)] hover:underline">
+            Ver resumen de 1 página (imprimible / PDF) →
+          </a>
+        </p>
       </div>
     </div>
   </div>

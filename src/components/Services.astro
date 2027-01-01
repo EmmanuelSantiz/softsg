@@ -1,5 +1,5 @@
 ---
-import { services } from '../data/services';
+import { services, engagementFormats } from '../data/services';
 ---
 
 <section id="asesorias" class="border-b border-[var(--border)] py-16 sm:py-20">
@@ -38,6 +38,37 @@ import { services } from '../data/services';
           </article>
         ))
       }
+    </div>
+
+    <div class="mt-14 border-t border-[var(--border)] pt-10">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-wider text-[var(--accent-text)]">
+          Modalidades
+        </p>
+        <h3 class="mt-1.5 text-xl font-bold tracking-tight text-[var(--text)] sm:text-2xl">
+          Formatos de asesoría
+        </h3>
+        <p class="mt-2 text-sm text-[var(--text-muted)] sm:text-base">
+          Sin tarifas fijas publicadas: el precio se define por caso en propuesta escrita tras la
+          llamada de diagnóstico.
+        </p>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+        {
+          engagementFormats.map((format) => (
+            <article class="card flex flex-col bg-[var(--surface-subtle)]/40 p-6">
+              <h4 class="text-base font-bold text-[var(--text)]">{format.title}</h4>
+              <p class="mt-2.5 flex-1 text-sm leading-relaxed text-[var(--text-muted)]">
+                {format.description}
+              </p>
+              <p class="mt-3 border-t border-[var(--border)] pt-3 text-xs text-[var(--text-muted)]">
+                <span class="font-semibold text-[var(--text)]">Ideal para:</span> {format.idealFor}
+              </p>
+            </article>
+          ))
+        }
+      </div>
     </div>
   </div>
 </section>

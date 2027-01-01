@@ -1,0 +1,46 @@
+name: Check live links
+
+on:
+  schedule:
+    - cron: '0 12 1 * *'
+  workflow_dispatch:
+
+jobs:
+  verify-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check production URLs and external links
+        run: |
+          failed=0
+          urls=(
+            "https://softsg.cloud/"
+            "https://agenda.softsg.cloud/esantiz/llamada-diagnostico"
+            "https://takin.softsg.cloud/"
+            "https://pochteca.softsg.cloud/"
+            "https://amedias.softsg.cloud/"
+            "https://guesa.softsg.cloud/"
+            "https://subeypaga.softsg.cloud/"
+            "https://tlahtolli.softsg.cloud/"
+            "https://vitrina.softsg.cloud/"
+            "https://pey.build/evento/hackaton-mexico-2026/proyecto/01M83BFD5HZVSBV7WE4JGGMP2V"
+            "https://pey.build/evento/hackaton-mexico-2026/proyecto/01M8NCH3N9Q2RKF7S6YWG5FCEW"
+            "https://pey.build/evento/hackaton-mexico-2026/proyecto/01M84TMPBD07VY5JRXWSEAMRYX"
+            "https://pey.build/evento/hackaton-mexico-2026/proyecto/01M83DTG361WSV1H1AN5BARK57"
+            "https://pey.build/evento/hackaton-mexico-2026/proyecto/01M9PV2B04573RB399X507S9MQ"
+            "https://pey.build/evento/hackaton-mexico-2026/proyecto/01M9PTZ04M0TETDGK6T4HWSFD5"
+            "https://github.com/EmmanuelSantiz/laya-guard"
+            "https://github.com/EmmanuelSantiz/grafo-erp"
+            "https://github.com/EmmanuelSantiz/supuestos-vivos"
+            "https://devpost.com/software/grafoerp"
+          )
+
+          for url in "${urls[@]}"; do
+            code=$(curl -sSL -o /dev/null -w "%{http_code}" --max-time 15 "$url" || echo "000")
+            printf "%-90s %s\n" "$url" "$code"
+            if [ "$code" -lt 200 ] || [ "$code" -ge 400 ]; then
+              echo "::error::Link check failed for $url (HTTP $code)"
+              failed=1
+            fi
+          done
+
+          exit $failed
